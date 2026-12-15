@@ -1,5 +1,14 @@
 /* GAMEBASE base styles. Design tokens live in tokens.css. Layout lives in layout.css. */
 
+/* Task 019: motion durations, in one place. The theme switch keeps the
+   existing --transition-base (200ms) from tokens.css. */
+:root {
+  --motion-hero-duration: 400ms;
+  --motion-hero-step: 80ms;
+  --motion-card-duration: 300ms;
+  --motion-hover-duration: 150ms;
+}
+
 *,
 *::before,
 *::after {
@@ -110,10 +119,13 @@ a {
   font-weight: var(--weight-semibold);
   text-decoration: none;
   box-shadow: var(--shadow-sm);
+  transition: filter var(--motion-hover-duration) var(--ease),
+    box-shadow var(--motion-hover-duration) var(--ease);
 }
 
 .btn-accent:hover {
   filter: brightness(1.08);
+  box-shadow: var(--shadow-md);
 }
 
 .theme-switch {
@@ -154,7 +166,21 @@ a {
   *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
+    animation-delay: 0s !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+
+  /* Task 019: the entrance motion is off. The same selector pattern as above,
+     plus the states the motion uses, so nothing stays hidden or shifted. */
+  .motion .hero__title,
+  .motion .hero__lead,
+  .motion .hero__actions,
+  .feature-card--pre,
+  .feature-card--in {
+    animation: none !important;
+    transition: none !important;
+    opacity: 1 !important;
+    transform: none !important;
   }
 }

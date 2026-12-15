@@ -44,6 +44,14 @@
       }
       root.setAttribute("data-theme", theme);
       root.setAttribute("data-theme-pref", choice);
+
+      // Task 019: turn on the entrance motion only when the visitor allows it.
+      // The class is set before first paint, so the hero does not flash.
+      try {
+        if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          root.classList.add("motion");
+        }
+      } catch (e) {}
     })();
   </script>
   <title>GAMEBASE</title>

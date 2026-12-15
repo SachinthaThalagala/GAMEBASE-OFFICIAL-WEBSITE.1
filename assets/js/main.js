@@ -143,4 +143,42 @@
     syncCodeBlocks();
     window.addEventListener("resize", syncCodeBlocks);
   }
+
+  /* Feature cards: fade up once when they enter the viewport (Task 019).
+     Nothing is added when reduced motion is on or the observer is missing,
+     so the cards stay visible in every other case. */
+
+  var cards = Array.prototype.slice.call(
+    document.querySelectorAll(".feature-card")
+  );
+  var motionAllowed = false;
+
+  try {
+    motionAllowed =
+      typeof window.matchMedia === "function" &&
+      !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  } catch (e) {
+    motionAllowed = false;
+  }
+
+  if (cards.length && motionAllowed && "IntersectionObserver" in window) {
+    var reveal = function (card) {
+      card.classList.remove("feature-card--pre");
+      card.classList.add("feature-card--in");
+    };
+
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          reveal(entry.target);
+          observer.unobserve(entry.target);
+        }
+      });
+    });
+
+    cards.forEach(function (card) {
+      card.classList.add("feature-card--pre");
+      observer.observe(card);
+    });
+  }
 })();

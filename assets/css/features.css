@@ -31,8 +31,8 @@
   border-radius: var(--radius-lg);
   background-color: var(--surface-2);
   box-shadow: var(--shadow-sm);
-  transition: border-color var(--transition-base) var(--ease),
-    box-shadow var(--transition-base) var(--ease);
+  transition: border-color var(--motion-hover-duration) var(--ease),
+    box-shadow var(--motion-hover-duration) var(--ease);
 }
 
 /* Hover and keyboard focus reach the card without any movement. */
@@ -100,6 +100,27 @@
   .feature-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
+}
+
+/* Task 019: a card starts hidden only when JavaScript adds the pre class and
+   reduced motion is off. The class is removed when the card enters the view. */
+@keyframes gb-card-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.feature-card--pre {
+  opacity: 0;
+}
+
+.feature-card--in {
+  animation: gb-card-in var(--motion-card-duration) var(--ease) both;
 }
 
 @media (prefers-reduced-motion: reduce) {

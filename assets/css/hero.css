@@ -92,8 +92,8 @@
   font-size: var(--text-base);
   font-weight: var(--weight-semibold);
   text-decoration: none;
-  transition: background-color var(--transition-fast) var(--ease),
-    border-color var(--transition-fast) var(--ease);
+  transition: background-color var(--motion-hover-duration) var(--ease),
+    border-color var(--motion-hover-duration) var(--ease);
 }
 
 .btn-outline:hover {
@@ -171,4 +171,32 @@
   .hero__lead {
     max-width: 32em;
   }
+}
+
+/* Task 019: entrance motion, once on load. The "motion" class is added by the
+   inline script in index.html, before first paint, and only when reduced
+   motion is off. Without it the hero is fully visible. */
+@keyframes gb-hero-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.motion .hero__title {
+  animation: gb-hero-in var(--motion-hero-duration) var(--ease) both;
+}
+
+.motion .hero__lead {
+  animation: gb-hero-in var(--motion-hero-duration) var(--ease)
+    var(--motion-hero-step) both;
+}
+
+.motion .hero__actions {
+  animation: gb-hero-in var(--motion-hero-duration) var(--ease)
+    calc(var(--motion-hero-step) * 2) both;
 }
