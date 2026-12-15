@@ -51,6 +51,19 @@ body {
 
 .wordmark {
   order: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  text-decoration: none;
+}
+
+.wordmark__icon {
+  width: 2rem;
+  height: 2rem;
+  flex-shrink: 0;
+}
+
+.wordmark__text {
   background: var(--gradient-brand);
   -webkit-background-clip: text;
   background-clip: text;
@@ -58,7 +71,6 @@ body {
   font-size: var(--text-lg);
   font-weight: var(--weight-bold);
   letter-spacing: 0.02em;
-  text-decoration: none;
 }
 
 .nav-toggle {
@@ -140,7 +152,7 @@ body {
 
 /* Phone: keep the header on one row. The Menu text stays readable to screen readers. */
 @media (max-width: 767px) {
-  .wordmark {
+  .wordmark__text {
     font-size: var(--text-base);
   }
 
@@ -248,6 +260,19 @@ body {
   .container {
     padding-inline: var(--space-4);
   }
+
+  /* Small phones: keep the header on one row with the 32px icon. */
+  .site-header__inner {
+    gap: var(--space-2);
+  }
+
+  .theme-switch__btn {
+    padding-inline: var(--space-1);
+  }
+
+  .wordmark__text {
+    font-size: var(--text-sm);
+  }
 }
 
 /* Tablet and up */
@@ -285,7 +310,7 @@ body {
 
   /* Compact nav between 768px and 1023px so the row fits. */
   .site-nav__link {
-    padding: var(--space-1) var(--space-2);
+    padding: var(--space-1);
     font-size: var(--text-xs);
   }
 

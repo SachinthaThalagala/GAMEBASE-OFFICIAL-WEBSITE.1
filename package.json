@@ -5,9 +5,12 @@
   "description": "Official website for GameBase",
   "scripts": {
     "dev": "serve -l tcp://127.0.0.1:5173 .",
-    "serve": "serve -l tcp://127.0.0.1:5173 ."
+    "serve": "serve -l tcp://127.0.0.1:5173 .",
+    "images": "node scripts/optimize-images.mjs",
+    "icons": "node scripts/build-icons.mjs"
   },
   "devDependencies": {
-    "serve": "^14.2.4"
+    "serve": "^14.2.4",
+    "sharp": "^0.35.6"
   }
 }
