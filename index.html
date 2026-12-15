@@ -39,6 +39,7 @@
   <link rel="stylesheet" href="assets/css/tokens.css">
   <link rel="stylesheet" href="assets/css/main.css">
   <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/hero.css">
   <script src="assets/js/main.js" defer></script>
 </head>
 <body>
@@ -79,9 +80,35 @@
 
   <main id="main">
     <section class="section section--hero" id="top" aria-labelledby="hero-title">
-      <div class="container">
-        <h1 class="section__title section__title--hero" id="hero-title">GAMEBASE</h1>
-        <p class="muted">Content coming in Task 005</p>
+      <div class="container hero__inner">
+        <div class="hero__text">
+          <p class="hero__label">Game library for Windows</p>
+          <h1 class="section__title section__title--hero hero__title" id="hero-title">GAMEBASE</h1>
+          <p class="hero__tagline">Your Entire Gaming World. One Place.</p>
+          <p class="hero__lead muted">One library for your Steam and Epic games, with backlog, wishlist and stats. Everything runs on your PC.</p>
+
+          <div class="hero__actions">
+            <a class="btn-accent btn-lg" href="#download">Download for Windows</a>
+            <a class="btn-outline" href="#features">See features</a>
+          </div>
+          <p class="hero__version muted">v1.0.0 · Windows</p>
+
+          <ul class="hero__chips">
+            <li class="hero__chip">Runs locally</li>
+            <li class="hero__chip">No account needed</li>
+            <li class="hero__chip">Deep check built in</li>
+          </ul>
+        </div>
+
+        <figure class="hero__media">
+          <!-- TODO: no raw screenshots yet. When "Screenshots raw" has dashboard-dark.png
+               (and dashboard-light.png), run `npm run images` and replace this placeholder
+               with <picture> (WebP 480/960/1600 + JPG fallback, real width and height,
+               loading="eager", fetchpriority="high"). -->
+          <div class="hero__frame hero__frame--placeholder">
+            <p class="muted">App screenshot coming soon</p>
+          </div>
+        </figure>
       </div>
     </section>
 

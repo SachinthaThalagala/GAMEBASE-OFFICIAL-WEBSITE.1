@@ -309,9 +309,14 @@ body {
   }
 
   /* Compact nav between 768px and 1023px so the row fits. */
+  .site-nav__list {
+    gap: 0;
+  }
+
   .site-nav__link {
     padding: var(--space-1);
     font-size: var(--text-xs);
+    white-space: nowrap;
   }
 
   .theme-switch__btn {
