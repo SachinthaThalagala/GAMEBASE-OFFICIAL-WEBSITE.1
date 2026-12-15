@@ -1,0 +1,208 @@
+/* GAMEBASE screenshots gallery and lightbox. Loaded after download.css.
+   The grid fills itself with whatever data/screenshots.json holds, so one
+   screenshot and six screenshots both look correct. Tokens only. */
+
+.gallery__lead {
+  max-width: 42em;
+  margin-bottom: var(--space-3);
+  font-size: var(--text-base);
+  line-height: var(--leading-normal);
+}
+
+.gallery__count {
+  margin-bottom: var(--space-5);
+  font-size: var(--text-sm);
+}
+
+.gallery__note {
+  font-size: var(--text-sm);
+  line-height: var(--leading-normal);
+}
+
+/* Phone: one column. Tablet: two. Desktop: three, capped at the container width. */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.gallery > li {
+  min-width: 0;
+}
+
+.gallery[hidden] {
+  display: none;
+}
+
+/* The card is a button, so Tab and Enter work without extra code. */
+.shot {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  width: 100%;
+  height: 100%;
+  padding: var(--space-2) var(--space-2) var(--space-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background-color: var(--surface-2);
+  color: var(--text);
+  font-family: inherit;
+  text-align: left;
+  box-shadow: var(--shadow-sm);
+  transition: border-color var(--transition-base) var(--ease),
+    box-shadow var(--transition-base) var(--ease);
+}
+
+/* Hover and keyboard focus reach the card without any movement. */
+.shot:hover,
+.shot:focus-visible {
+  border-color: color-mix(in srgb, var(--accent) 60%, var(--border-strong));
+  box-shadow: var(--shadow-md);
+}
+
+.shot__frame {
+  display: block;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background-color: var(--bg);
+}
+
+.shot__img {
+  width: 100%;
+  height: auto;
+}
+
+.shot__caption {
+  display: block;
+  padding-inline: var(--space-1);
+  color: var(--text-muted);
+  font-size: var(--text-sm);
+  line-height: var(--leading-normal);
+}
+
+/* Lightbox */
+
+html.lightbox-open {
+  overflow: hidden;
+}
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-4);
+}
+
+.lightbox[hidden] {
+  display: none;
+}
+
+.lightbox__backdrop {
+  position: absolute;
+  inset: 0;
+  background-color: var(--overlay);
+}
+
+.lightbox__dialog {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  width: min(100%, 68rem);
+  max-height: 100%;
+  padding: var(--space-4);
+  overflow-y: auto;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  background-color: var(--surface);
+  box-shadow: var(--shadow-lg);
+}
+
+.lightbox__figure {
+  margin: 0;
+}
+
+.lightbox__img {
+  width: auto;
+  max-width: 100%;
+  max-height: 60vh;
+  margin-inline: auto;
+  border-radius: var(--radius-sm);
+  background-color: var(--bg);
+}
+
+.lightbox__caption {
+  margin-top: var(--space-3);
+  color: var(--text-muted);
+  font-size: var(--text-sm);
+  line-height: var(--leading-normal);
+}
+
+.lightbox__controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.lightbox__count {
+  flex: 1 1 auto;
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+.lightbox__nav,
+.lightbox__close {
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  background-color: var(--surface-2);
+  color: var(--text);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+}
+
+.lightbox__nav:hover,
+.lightbox__close:hover {
+  background-color: var(--surface);
+  border-color: color-mix(in srgb, var(--accent) 60%, var(--border-strong));
+}
+
+.lightbox__nav[hidden] {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .gallery__lead {
+    font-size: var(--text-lg);
+  }
+
+  .gallery {
+    gap: var(--space-5);
+  }
+
+  .lightbox {
+    padding: var(--space-6);
+  }
+
+  .lightbox__dialog {
+    padding: var(--space-5);
+  }
+
+  .lightbox__img {
+    max-height: 70vh;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shot {
+    transition: none;
+  }
+}

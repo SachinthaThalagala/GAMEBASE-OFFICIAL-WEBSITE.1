@@ -43,7 +43,9 @@
   <link rel="stylesheet" href="assets/css/features.css">
   <link rel="stylesheet" href="assets/css/virus-guard.css">
   <link rel="stylesheet" href="assets/css/download.css">
+  <link rel="stylesheet" href="assets/css/screenshots.css">
   <script src="assets/js/main.js" defer></script>
+  <script src="assets/js/gallery.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -277,7 +279,12 @@
     <section class="section section--alt" id="screenshots" aria-labelledby="screenshots-title">
       <div class="container">
         <h2 class="section__title" id="screenshots-title">Screenshots</h2>
-        <p class="muted">Content coming in Task 009</p>
+        <p class="gallery__lead muted">Screens from GAMEBASE. Select a screenshot to see it larger.</p>
+        <p class="gallery__count muted" data-gallery-count></p>
+        <ul class="gallery" data-gallery></ul>
+        <noscript>
+          <p class="gallery__note muted">Turn on JavaScript to see the screenshots.</p>
+        </noscript>
       </div>
     </section>
 
@@ -354,6 +361,22 @@
       </div>
     </section>
   </main>
+
+  <div class="lightbox" data-lightbox hidden>
+    <div class="lightbox__backdrop" data-lightbox-close></div>
+    <div class="lightbox__dialog" role="dialog" aria-modal="true" aria-labelledby="lightbox-caption" data-lightbox-dialog>
+      <figure class="lightbox__figure">
+        <img class="lightbox__img" data-lightbox-img alt="">
+        <figcaption class="lightbox__caption" id="lightbox-caption" data-lightbox-caption></figcaption>
+      </figure>
+      <div class="lightbox__controls">
+        <button class="lightbox__nav" type="button" data-lightbox-prev hidden>&lsaquo; Previous</button>
+        <p class="lightbox__count muted" data-lightbox-count></p>
+        <button class="lightbox__nav" type="button" data-lightbox-next hidden>Next &rsaquo;</button>
+        <button class="lightbox__close" type="button" data-lightbox-close>Close</button>
+      </div>
+    </div>
+  </div>
 
   <footer class="site-footer">
     <div class="container site-footer__inner">
