@@ -44,8 +44,10 @@
   <link rel="stylesheet" href="assets/css/virus-guard.css">
   <link rel="stylesheet" href="assets/css/download.css">
   <link rel="stylesheet" href="assets/css/screenshots.css">
+  <link rel="stylesheet" href="assets/css/changelog.css">
   <script src="assets/js/main.js" defer></script>
   <script src="assets/js/gallery.js" defer></script>
+  <script src="assets/js/changelog.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -290,8 +292,13 @@
 
     <section class="section" id="changelog" aria-labelledby="changelog-title">
       <div class="container">
+        <p class="changelog__label">Changelog</p>
         <h2 class="section__title" id="changelog-title">Changelog</h2>
-        <p class="muted">Content coming in Task 012</p>
+        <p class="changelog__lead muted">Each release, newest first.</p>
+        <div class="changelog" data-changelog></div>
+        <noscript>
+          <p class="changelog__note muted">Turn on JavaScript to see the changelog.</p>
+        </noscript>
       </div>
     </section>
 

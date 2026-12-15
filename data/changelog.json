@@ -1,0 +1,22 @@
+[
+  {
+    "version": "1.0.0",
+    "date": "2026-12-15",
+    "items": [
+      "Dashboard — Greets you, and shows up to six games you marked as playing and six you played recently.",
+      "Library — Your games: add, edit, remove, mark a favourite, set a backlog status, search and sort, as a grid or a list, each with a cover.",
+      "Discover — Searches RAWG by title, shows Popular and Upcoming lists, and can add a result to your Library or Wishlist.",
+      "Downloads — Adds a magnet link or a .torrent file, shows progress with pause, resume and remove, and never opens a downloaded file.",
+      "Backlog — Groups your games by backlog status, with search and sort.",
+      "Wishlist — Games you want, with an on-demand price check from IsThereAnyDeal and a one-press move to the Library.",
+      "Statistics — Counts, sources, backlog totals, ratings and Steam playtime, drawn with plain bars.",
+      "Performance — Live CPU, memory and disk readings, a short in-session history, the top programs by memory and CPU, network speed per adapter, and power, battery and CPU clock. On an NVIDIA PC it also reads GPU usage, video memory and temperature.",
+      "Achievements — Twelve goals computed from your own library. They are GAMEBASE's own goals, not Steam achievements.",
+      "Assistant — Asks one short games question. The question goes to Google's Gemini API through GAMEBASE's proxy; nothing is saved, and answers can be wrong.",
+      "Social — Builds a plain-text summary of your library and copies it to the clipboard. Nothing is uploaded.",
+      "Tools — The \"What should I play?\" picker: filters, one press, one game.",
+      "Virus Guard — Scans a file, a folder or a removable drive with Windows Defender's own scanner, and can block and unblock a file. Nothing is uploaded.",
+      "Settings — Theme and appearance, a JSON backup export, play-session tracking, Virus Guard standby, and the data reset."
+    ]
+  }
+]
