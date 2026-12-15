@@ -3,7 +3,7 @@
 // Writes: assets/img/screenshots/*.webp, *.jpg and data/screenshots.json
 // Run with: npm run images
 
-import { readdir, mkdir, writeFile, stat } from "node:fs/promises";
+import { readdir, mkdir, readFile, writeFile, stat } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import sharp from "sharp";
@@ -12,6 +12,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const RAW_DIR = process.env.RAW_DIR || path.join(root, "..", "Screenshots raw");
 const OUT_DIR = path.join(root, "assets", "img", "screenshots");
 const DATA_FILE = path.join(root, "data", "screenshots.json");
+const ALT_DOC = path.join(root, "docs", "ALT-TEXT.md");
 
 const WIDTHS = [480, 960, 1600];
 const FALLBACK_WIDTH = 960;
@@ -33,6 +34,44 @@ async function listRawFiles() {
   }
 }
 
+// Alt text for an id, from the markdown table in docs/ALT-TEXT.md. Empty when there is none.
+async function readAltDoc() {
+  const map = new Map();
+  let text = "";
+  try {
+    text = await readFile(ALT_DOC, "utf8");
+  } catch {
+    return map;
+  }
+  for (const line of text.split(/\r?\n/)) {
+    const trimmed = line.trim();
+    if (!trimmed.startsWith("|")) continue;
+    const cells = trimmed.replace(/^\|/, "").replace(/\|$/, "").split("|").map((c) => c.trim());
+    if (cells.length < 2) continue;
+    const [id, alt] = cells;
+    if (!id || /^:?-+:?$/.test(id) || /^image id$/i.test(id)) continue;
+    if (alt) map.set(id, alt);
+  }
+  return map;
+}
+
+// Alt text already in data/screenshots.json, so a rebuild never wipes hand-written text.
+async function readExistingAlt() {
+  const map = new Map();
+  let data = null;
+  try {
+    data = JSON.parse(await readFile(DATA_FILE, "utf8"));
+  } catch {
+    return map;
+  }
+  for (const image of data.images || []) {
+    if (image.id && typeof image.alt === "string" && image.alt.trim()) {
+      map.set(image.id, image.alt);
+    }
+  }
+  return map;
+}
+
 function themeOf(id) {
   if (id.endsWith("-dark")) return "dark";
   if (id.endsWith("-light")) return "light";
@@ -48,6 +87,9 @@ if (files === null || files.length === 0) {
 }
 
 await mkdir(OUT_DIR, { recursive: true });
+
+const altFromDoc = await readAltDoc();
+const altExisting = await readExistingAlt();
 
 const images = [];
 const skipped = [];
@@ -87,7 +129,7 @@ for (const name of files) {
   images.push({
     id,
     theme: themeOf(id),
-    alt: "",
+    alt: altFromDoc.get(id) || altExisting.get(id) || "",
     width: meta.width,
     height: meta.height,
     webp: variants,
@@ -115,4 +157,4 @@ for (const name of skipped) {
   console.log(`  ${name}`);
 }
 console.log(`data file: data/screenshots.json`);
-console.log("alt text is empty on purpose. Fill it in docs/ALT-TEXT.md and copy it into the data file.");
+console.log("alt text: docs/ALT-TEXT.md wins, then the text already in the data file. A new image with no text stays empty.");
