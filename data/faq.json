@@ -1,7 +1,7 @@
 [
   {
     "question": "What do I need to run GAMEBASE?",
-    "answer": "Windows 10 or 11, 64-bit. GAMEBASE shows its pages in Microsoft Edge WebView2, which is already part of Windows 10 and 11. If WebView2 is missing, the installer downloads Microsoft's small bootstrapper for it, and only then does the install need an internet connection."
+    "answer": "Windows 10 or 11, 64-bit. GAMEBASE shows its pages in Microsoft Edge WebView2, which is already part of Windows 10 and 11. If WebView2 is missing, the installer downloads Microsoft's small bootstrapper for it."
   },
   {
     "question": "Where is my data stored?",
@@ -25,7 +25,7 @@
   },
   {
     "question": "What does the Virus Guard folder check cover?",
-    "answer": "It inspects the programs and scripts in the folder only, and counts other files as data. It opens .zip archives only: up to 100,000 entries, 64 MB per entry, 4 GB decompressed and 120 seconds per archive, and 7z, RAR and ZIP64 archives are not opened. No Virus Guard module makes a network call, and the app says \"These are Defender plus GAMEBASE's own checks, not 60 antivirus engines.\""
+    "answer": "It inspects the programs and scripts in the folder only, and counts other files as data. It opens .zip archives only: up to 100,000 entries, 64 MB per entry, 4 GB decompressed and 120 seconds per archive, and 7z, RAR and ZIP64 archives are not opened. No Virus Guard module makes a network call, but Microsoft Defender may use its own cloud protection if it is turned on in Windows, and GAMEBASE does not turn it on. The app says \"These are Defender plus GAMEBASE's own checks, not 60 antivirus engines.\""
   },
   {
     "question": "What languages does GAMEBASE support?",
