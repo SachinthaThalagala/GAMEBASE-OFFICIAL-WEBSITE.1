@@ -1,0 +1,5 @@
+# PLACEHOLDER DOMAIN: https://example.gamebase.invalid. Not the real domain. Replace in Task 021.
+User-agent: *
+Allow: /
+
+Sitemap: https://example.gamebase.invalid/sitemap.xml
