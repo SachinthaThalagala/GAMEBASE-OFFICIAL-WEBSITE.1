@@ -48,6 +48,13 @@ async function png(size) {
     .toBuffer();
 }
 
+async function webp(size) {
+  return sharp(SOURCE)
+    .resize(size, size, { fit: "cover" })
+    .webp({ quality: 82 })
+    .toBuffer();
+}
+
 await mkdir(ICON_DIR, { recursive: true });
 
 const meta = await sharp(SOURCE).metadata();
@@ -55,6 +62,11 @@ console.log(`source: ${SOURCE} (${meta.width}x${meta.height})`);
 
 await writeFile(path.join(ICON_DIR, "gamebase-icon-512.png"), await png(512));
 await writeFile(path.join(ICON_DIR, "gamebase-icon-192.png"), await png(192));
+// The wordmark shows the mark at 32 CSS px, so 64 px covers 2x screens.
+await writeFile(path.join(ICON_DIR, "gamebase-icon-64.png"), await png(64));
+// WebP copies of the two wordmark sizes: the same picture, much smaller file.
+await writeFile(path.join(ICON_DIR, "gamebase-icon-64.webp"), await webp(64));
+await writeFile(path.join(ICON_DIR, "gamebase-icon-192.webp"), await webp(192));
 await writeFile(path.join(root, "favicon-32.png"), await png(32));
 await writeFile(path.join(root, "apple-touch-icon.png"), await png(180));
 
@@ -67,6 +79,9 @@ await writeFile(path.join(root, "favicon.ico"), buildIco(icoEntries));
 console.log("wrote:", [
   "assets/img/icon/gamebase-icon-512.png",
   "assets/img/icon/gamebase-icon-192.png",
+  "assets/img/icon/gamebase-icon-64.png",
+  "assets/img/icon/gamebase-icon-64.webp",
+  "assets/img/icon/gamebase-icon-192.webp",
   "favicon-32.png",
   "apple-touch-icon.png",
   "favicon.ico (16, 32, 48)",

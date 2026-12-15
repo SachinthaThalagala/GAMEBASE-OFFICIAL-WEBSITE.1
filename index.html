@@ -57,7 +57,14 @@
   <header class="site-header">
     <div class="container site-header__inner">
       <a class="wordmark" href="#top">
-        <img class="wordmark__icon" src="assets/img/icon/gamebase-icon-192.png" alt="" width="32" height="32">
+        <picture>
+          <source type="image/webp"
+            srcset="assets/img/icon/gamebase-icon-64.webp 64w, assets/img/icon/gamebase-icon-192.webp 192w"
+            sizes="32px">
+          <img class="wordmark__icon" src="assets/img/icon/gamebase-icon-64.png"
+            srcset="assets/img/icon/gamebase-icon-64.png 64w, assets/img/icon/gamebase-icon-192.png 192w"
+            sizes="32px" alt="" width="32" height="32" decoding="async">
+        </picture>
         <span class="wordmark__text">GAMEBASE</span>
       </a>
 
@@ -396,7 +403,14 @@
     <div class="container site-footer__inner">
       <div class="site-footer__brand">
         <a class="wordmark" href="#top">
-          <img class="wordmark__icon" src="assets/img/icon/gamebase-icon-192.png" alt="" width="32" height="32">
+          <picture>
+            <source type="image/webp"
+              srcset="assets/img/icon/gamebase-icon-64.webp 64w, assets/img/icon/gamebase-icon-192.webp 192w"
+              sizes="32px">
+            <img class="wordmark__icon" src="assets/img/icon/gamebase-icon-64.png"
+              srcset="assets/img/icon/gamebase-icon-64.png 64w, assets/img/icon/gamebase-icon-192.png 192w"
+              sizes="32px" alt="" width="32" height="32" loading="lazy" decoding="async">
+          </picture>
           <span class="wordmark__text">GAMEBASE</span>
         </a>
         <p class="muted site-footer__version">v<span data-release="version">1.0.0</span></p>
