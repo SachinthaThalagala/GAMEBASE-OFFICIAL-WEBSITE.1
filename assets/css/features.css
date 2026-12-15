@@ -1,0 +1,109 @@
+/* GAMEBASE features section. Loaded after hero.css. */
+
+.features__intro {
+  max-width: 42em;
+  margin-bottom: var(--space-6);
+  font-size: var(--text-base);
+  line-height: var(--leading-normal);
+}
+
+.feature-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.feature-grid > li {
+  min-width: 0;
+}
+
+.feature-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-3);
+  height: 100%;
+  padding: var(--space-5);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background-color: var(--surface-2);
+  box-shadow: var(--shadow-sm);
+  transition: border-color var(--transition-base) var(--ease),
+    box-shadow var(--transition-base) var(--ease);
+}
+
+/* Hover and keyboard focus reach the card without any movement. */
+.feature-card:hover,
+.feature-card:focus-within {
+  border-color: color-mix(in srgb, var(--accent) 60%, var(--border-strong));
+  box-shadow: var(--shadow-md);
+}
+
+.feature-card__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-md);
+  background-color: color-mix(in srgb, var(--accent) 14%, transparent);
+  color: var(--accent-text);
+}
+
+.feature-card__icon svg {
+  width: 24px;
+  height: 24px;
+}
+
+.feature-card__title {
+  font-size: var(--text-lg);
+  letter-spacing: -0.01em;
+}
+
+.feature-card__text {
+  color: var(--text-muted);
+  font-size: var(--text-sm);
+  line-height: var(--leading-normal);
+}
+
+.feature-card__link {
+  margin-top: auto;
+  padding-top: var(--space-1);
+  color: var(--accent-text);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  text-decoration: none;
+}
+
+.feature-card__link:hover {
+  text-decoration: underline;
+}
+
+/* Tablet: two columns. */
+@media (min-width: 768px) {
+  .feature-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-5);
+  }
+
+  .features__intro {
+    font-size: var(--text-lg);
+  }
+}
+
+/* Desktop: three columns. */
+@media (min-width: 1024px) {
+  .feature-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .feature-card {
+    transition: none;
+  }
+}
