@@ -42,6 +42,7 @@
   <link rel="stylesheet" href="assets/css/hero.css">
   <link rel="stylesheet" href="assets/css/features.css">
   <link rel="stylesheet" href="assets/css/virus-guard.css">
+  <link rel="stylesheet" href="assets/css/download.css">
   <script src="assets/js/main.js" defer></script>
 </head>
 <body>
@@ -93,7 +94,7 @@
             <a class="btn-accent btn-lg" href="#download">Download for Windows</a>
             <a class="btn-outline" href="#features">See features</a>
           </div>
-          <p class="hero__version muted">v1.0.0 · Windows</p>
+          <p class="hero__version muted">v<span data-release="version">1.0.0</span> · Windows</p>
 
           <ul class="hero__chips">
             <li class="hero__chip">Library stored on your PC</li>
@@ -296,8 +297,60 @@
 
     <section class="section" id="download" aria-labelledby="download-title">
       <div class="container">
-        <h2 class="section__title" id="download-title">Download</h2>
-        <p class="muted">Content coming in Task 010</p>
+        <div class="download">
+          <p class="download__label">Download</p>
+          <h2 class="section__title download__title" id="download-title">Download GAMEBASE</h2>
+          <p class="download__lead muted">GAMEBASE <span data-release="version">1.0.0</span> for Windows 10 and 11 (64-bit).</p>
+
+          <div class="download__columns">
+            <div class="download__card download__card--main">
+              <span class="btn-accent btn-lg btn--disabled download__cta" aria-disabled="true" data-release-link>Installer link coming soon</span>
+
+              <dl class="download__details">
+                <div class="download__row">
+                  <dt class="download__term">File</dt>
+                  <dd class="download__value" data-release="file">GAMEBASE_1.0.0_x64-setup.exe</dd>
+                </div>
+                <div class="download__row">
+                  <dt class="download__term">Version</dt>
+                  <dd class="download__value" data-release="version">1.0.0</dd>
+                </div>
+                <div class="download__row">
+                  <dt class="download__term">Size</dt>
+                  <dd class="download__value"><span data-release="size">5.5 MB</span> (<span data-release="bytes">5,501,247</span> bytes)</dd>
+                </div>
+                <div class="download__row">
+                  <dt class="download__term">SHA-256</dt>
+                  <dd class="download__value download__hash" data-release="sha256">EF15D8BC6C5D037A97EDE2B8D72469B850E98BEE9921E839C72D1A203AD1E464</dd>
+                </div>
+              </dl>
+            </div>
+
+            <div class="download__aside">
+              <div class="download__card">
+                <h3 class="download__subtitle">What you need</h3>
+                <ul class="download__list">
+                  <li>Windows 10 or 11, 64-bit</li>
+                  <li>WebView2, which comes with Windows 10 and 11; the installer downloads it if it is missing</li>
+                  <li>Installs for your user only, with no administrator prompt</li>
+                  <li>No automatic updates: new versions are downloaded from this page</li>
+                  <li>English only</li>
+                </ul>
+              </div>
+
+              <div class="download__card">
+                <h3 class="download__subtitle">If Windows says “Windows protected your PC”</h3>
+                <p class="download__text">The installer is not code-signed, so Windows does not recognise the publisher.</p>
+                <ol class="download__steps">
+                  <li>Select More info.</li>
+                  <li>Select Run anyway.</li>
+                </ol>
+                <p class="download__text">To check the file first, compare its SHA-256 with the one above. In PowerShell:</p>
+                <pre class="download__code"><code>Get-FileHash .\<span data-release="file">GAMEBASE_1.0.0_x64-setup.exe</span> -Algorithm SHA256</code></pre>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   </main>
@@ -309,7 +362,7 @@
           <img class="wordmark__icon" src="assets/img/icon/gamebase-icon-192.png" alt="" width="32" height="32">
           <span class="wordmark__text">GAMEBASE</span>
         </a>
-        <p class="muted site-footer__version">v1.0.0</p>
+        <p class="muted site-footer__version">v<span data-release="version">1.0.0</span></p>
       </div>
 
       <nav class="site-footer__nav" aria-label="Footer">

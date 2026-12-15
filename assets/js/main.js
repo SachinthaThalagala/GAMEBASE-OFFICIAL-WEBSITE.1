@@ -121,4 +121,26 @@
       }
     });
   }
+
+  /* Download section: a code block that scrolls must be reachable by keyboard.
+     When the command fits, it stays out of the tab order. */
+
+  var codeBlocks = Array.prototype.slice.call(
+    document.querySelectorAll(".download__code")
+  );
+
+  function syncCodeBlocks() {
+    codeBlocks.forEach(function (block) {
+      if (block.scrollWidth > block.clientWidth + 1) {
+        block.setAttribute("tabindex", "0");
+      } else {
+        block.removeAttribute("tabindex");
+      }
+    });
+  }
+
+  if (codeBlocks.length) {
+    syncCodeBlocks();
+    window.addEventListener("resize", syncCodeBlocks);
+  }
 })();

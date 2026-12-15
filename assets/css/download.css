@@ -1,0 +1,193 @@
+/* GAMEBASE download section. Loaded after virus-guard.css.
+   One column below 1024px, two columns from 1024px. Cards use tokens only. */
+
+.download {
+  max-width: 900px;
+  margin-inline: auto;
+}
+
+.download__label {
+  margin-bottom: var(--space-2);
+  color: var(--accent-text);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.download__title {
+  margin-bottom: var(--space-3);
+}
+
+.download__lead {
+  margin-bottom: var(--space-6);
+  font-size: var(--text-base);
+  line-height: var(--leading-normal);
+}
+
+.download__columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+}
+
+.download__aside {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+.download__card {
+  min-width: 0;
+  padding: var(--space-5);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background-color: var(--surface-2);
+  box-shadow: var(--shadow-sm);
+}
+
+.download__cta {
+  display: inline-block;
+  margin-bottom: var(--space-5);
+  text-align: center;
+}
+
+/* No download URL yet: a dimmed, non-interactive element, not a link. */
+.btn--disabled {
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  color: var(--text-muted);
+  box-shadow: none;
+  cursor: default;
+}
+
+.btn--disabled:hover {
+  filter: none;
+}
+
+/* File details */
+.download__details {
+  display: block;
+  margin: 0;
+}
+
+.download__row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-1);
+  padding-block: var(--space-2);
+  border-top: 1px solid var(--border);
+}
+
+.download__row:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.download__row:last-child {
+  padding-bottom: 0;
+}
+
+.download__term {
+  color: var(--text-muted);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+}
+
+.download__value {
+  min-width: 0;
+  margin: 0;
+  font-size: var(--text-sm);
+  line-height: var(--leading-normal);
+  overflow-wrap: anywhere;
+}
+
+.download__hash {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.01em;
+  user-select: all;
+  -webkit-user-select: all;
+}
+
+/* What you need */
+.download__subtitle {
+  margin-bottom: var(--space-3);
+  font-size: var(--text-lg);
+}
+
+.download__list,
+.download__steps {
+  margin: 0;
+  padding-left: var(--space-5);
+  color: var(--text-muted);
+  font-size: var(--text-sm);
+  line-height: var(--leading-normal);
+}
+
+.download__list li + li,
+.download__steps li + li {
+  margin-top: var(--space-2);
+}
+
+.download__text {
+  margin-bottom: var(--space-3);
+  color: var(--text-muted);
+  font-size: var(--text-sm);
+  line-height: var(--leading-normal);
+}
+
+.download__steps {
+  margin-bottom: var(--space-3);
+}
+
+/* PowerShell command: scrolls inside itself only, never on the page. */
+.download__code {
+  max-width: 100%;
+  margin: 0;
+  padding: var(--space-3);
+  overflow-x: auto;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  background-color: var(--surface);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  line-height: var(--leading-normal);
+}
+
+.download__code code {
+  font-family: inherit;
+  white-space: pre;
+}
+
+/* Tablet: a little more room, same single column. */
+@media (min-width: 768px) {
+  .download__lead {
+    font-size: var(--text-lg);
+  }
+
+  .download__row {
+    grid-template-columns: 6rem minmax(0, 1fr);
+    gap: var(--space-3);
+    align-items: baseline;
+  }
+
+  .download__cta {
+    margin-bottom: var(--space-6);
+  }
+}
+
+/* Desktop: button and details left, requirements and help right. */
+@media (min-width: 1024px) {
+  .download__columns {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: var(--space-5);
+    align-items: start;
+  }
+
+  .download__cta {
+    width: 100%;
+  }
+}

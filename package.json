@@ -7,6 +7,7 @@
     "dev": "serve -l tcp://127.0.0.1:5173 .",
     "serve": "serve -l tcp://127.0.0.1:5173 .",
     "images": "node scripts/optimize-images.mjs",
+    "release": "node scripts/update-release.mjs",
     "icons": "node scripts/build-icons.mjs"
   },
   "devDependencies": {
