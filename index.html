@@ -3,11 +3,70 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    // Apply the theme before first paint to avoid a flash of the wrong theme.
+    (function () {
+      var KEY = "gamebase-theme";
+      var choice = "system";
+      try {
+        var saved = localStorage.getItem(KEY);
+        if (saved === "dark" || saved === "light" || saved === "system") {
+          choice = saved;
+        }
+      } catch (e) {}
+      var theme = choice;
+      if (choice === "system") {
+        try {
+          theme = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+        } catch (e) {
+          theme = "dark";
+        }
+      }
+      var root = document.documentElement;
+      root.setAttribute("data-theme", theme);
+      root.setAttribute("data-theme-pref", choice);
+    })();
+  </script>
   <title>GameBase</title>
+  <link rel="stylesheet" href="assets/css/tokens.css">
   <link rel="stylesheet" href="assets/css/main.css">
   <script src="assets/js/main.js" defer></script>
 </head>
 <body>
-  <main></main>
+  <!-- TEMP: token demo, remove in Task 003 -->
+  <main class="container demo">
+    <h1 class="demo__title">GAMEBASE</h1>
+    <p class="muted">Design token demo. This block is temporary.</p>
+
+    <div class="demo__row" style="margin-top: var(--space-6)">
+      <div class="theme-switch" role="group" aria-label="Theme">
+        <button type="button" class="theme-switch__btn" data-theme-option="dark">Dark</button>
+        <button type="button" class="theme-switch__btn" data-theme-option="light">Light</button>
+        <button type="button" class="theme-switch__btn" data-theme-option="system">System</button>
+      </div>
+    </div>
+
+    <div class="demo__card">
+      <h2>Card surface</h2>
+      <p class="muted">Surface, border, radius and shadow tokens.</p>
+      <p style="margin-top: var(--space-4)">
+        <a class="btn-accent" href="#">Accent button</a>
+      </p>
+    </div>
+
+    <ul class="swatches">
+      <li class="swatch"><span class="swatch__color" style="background: var(--bg)"></span>bg</li>
+      <li class="swatch"><span class="swatch__color" style="background: var(--surface)"></span>surface</li>
+      <li class="swatch"><span class="swatch__color" style="background: var(--surface-2)"></span>surface-2</li>
+      <li class="swatch"><span class="swatch__color" style="background: var(--text)"></span>text</li>
+      <li class="swatch"><span class="swatch__color" style="background: var(--text-muted)"></span>text-muted</li>
+      <li class="swatch"><span class="swatch__color" style="background: var(--accent)"></span>accent</li>
+      <li class="swatch"><span class="swatch__color" style="background: var(--accent-2)"></span>accent-2</li>
+      <li class="swatch"><span class="swatch__color" style="background: var(--gradient-brand)"></span>gradient</li>
+      <li class="swatch"><span class="swatch__color" style="background: var(--success)"></span>success</li>
+      <li class="swatch"><span class="swatch__color" style="background: var(--warning)"></span>warning</li>
+      <li class="swatch"><span class="swatch__color" style="background: var(--danger)"></span>danger</li>
+    </ul>
+  </main>
 </body>
 </html>
