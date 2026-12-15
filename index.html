@@ -45,9 +45,11 @@
   <link rel="stylesheet" href="assets/css/download.css">
   <link rel="stylesheet" href="assets/css/screenshots.css">
   <link rel="stylesheet" href="assets/css/changelog.css">
+  <link rel="stylesheet" href="assets/css/faq.css">
   <script src="assets/js/main.js" defer></script>
   <script src="assets/js/gallery.js" defer></script>
   <script src="assets/js/changelog.js" defer></script>
+  <script src="assets/js/faq.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -304,8 +306,13 @@
 
     <section class="section section--alt" id="faq" aria-labelledby="faq-title">
       <div class="container">
-        <h2 class="section__title" id="faq-title">FAQ</h2>
-        <p class="muted">Content coming in Task 013</p>
+        <p class="faq__label">FAQ</p>
+        <h2 class="section__title" id="faq-title">Frequently asked questions</h2>
+        <p class="faq__lead muted">Short answers about setup, data and privacy.</p>
+        <div class="faq" data-faq></div>
+        <noscript>
+          <p class="faq__note muted">Turn on JavaScript to see the questions.</p>
+        </noscript>
       </div>
     </section>
 

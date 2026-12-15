@@ -1,0 +1,34 @@
+[
+  {
+    "question": "What do I need to run GAMEBASE?",
+    "answer": "Windows 10 or 11, 64-bit. GAMEBASE shows its pages in Microsoft Edge WebView2, which is already part of Windows 10 and 11. If WebView2 is missing, the installer downloads Microsoft's small bootstrapper for it, and only then does the install need an internet connection."
+  },
+  {
+    "question": "Where is my data stored?",
+    "answer": "In %APPDATA%\\com.gamebase.desktop. That folder holds gamebase.db, the database with your games, backlog, wishlist, sessions, settings and Steam accounts, plus the backups\\ and covers\\ folders. The first start creates it."
+  },
+  {
+    "question": "Does GAMEBASE send anything online?",
+    "answer": "Only the features that need the internet use it: Discover, the wishlist price check, Steam owned games, the Assistant, and your own downloads. Discover sends the words you typed; the price check sends the game titles or Steam app ids you ask about and a two-letter country code; Steam owned games sends your 17-digit SteamID64; the Assistant sends your question, plus up to 50 game titles only when you tick that box. There is no telemetry, no analytics and no crash upload, and the other pages work offline."
+  },
+  {
+    "question": "What happens to my data when I uninstall?",
+    "answer": "The uninstaller removes the program folder, the shortcuts and its entry in the installed apps list. It leaves your data in %APPDATA%\\com.gamebase.desktop in place unless you tick the Delete app data box, which is unchecked by default."
+  },
+  {
+    "question": "Will GAMEBASE update itself?",
+    "answer": "No. A new version is a manual download from this page, then an install over the old one. The build has no updater and makes no update check."
+  },
+  {
+    "question": "Why does Windows warn me when I run the installer?",
+    "answer": "The installer has no code-signing certificate, so Windows has no publisher reputation for it, and Microsoft Defender SmartScreen shows \"Windows protected your PC\". Select More info, then Run anyway. Some browsers also warn about any .exe download."
+  },
+  {
+    "question": "What does the Virus Guard folder check cover?",
+    "answer": "It inspects the programs and scripts in the folder only, and counts other files as data. It opens .zip archives only: up to 100,000 entries, 64 MB per entry, 4 GB decompressed and 120 seconds per archive, and 7z, RAR and ZIP64 archives are not opened. No Virus Guard module makes a network call, and the app says \"These are Defender plus GAMEBASE's own checks, not 60 antivirus engines.\""
+  },
+  {
+    "question": "What languages does GAMEBASE support?",
+    "answer": "English only. There is no language setting, and the pages and the app text are not translated."
+  }
+]
