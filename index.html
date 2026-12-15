@@ -41,6 +41,7 @@
   <link rel="stylesheet" href="assets/css/layout.css">
   <link rel="stylesheet" href="assets/css/hero.css">
   <link rel="stylesheet" href="assets/css/features.css">
+  <link rel="stylesheet" href="assets/css/virus-guard.css">
   <script src="assets/js/main.js" defer></script>
 </head>
 <body>
@@ -209,8 +210,66 @@
 
     <section class="section" id="virus-guard" aria-labelledby="virus-guard-title">
       <div class="container">
-        <h2 class="section__title" id="virus-guard-title">Virus Guard</h2>
-        <p class="muted">Content coming in Task 008</p>
+        <div class="virus-guard">
+          <p class="virus-guard__label">Built-in protection</p>
+          <h2 class="section__title" id="virus-guard-title">Virus Guard</h2>
+          <p class="virus-guard__tagline">A Deep check that runs on your PC.</p>
+          <p class="virus-guard__lead muted">Check a file, a folder or a .zip archive before you run it. There is no online scanning service: everything runs on your PC.</p>
+
+          <h3 class="virus-guard__list-title">What a Deep check looks at</h3>
+          <ul class="virus-guard__checks">
+            <li class="check-card">
+              <p class="check-card__name">Windows Defender</p>
+              <p class="check-card__text">Asks Windows Defender to scan the file.</p>
+            </li>
+            <li class="check-card">
+              <p class="check-card__name">Digital signature</p>
+              <p class="check-card__text">Checks whether the file is digitally signed.</p>
+            </li>
+            <li class="check-card">
+              <p class="check-card__name">SHA-256</p>
+              <p class="check-card__text">Calculates the file's SHA-256 fingerprint.</p>
+            </li>
+            <li class="check-card">
+              <p class="check-card__name">Program header</p>
+              <p class="check-card__text">Reads the header of executable files: sections, imports and start-up code.</p>
+            </li>
+            <li class="check-card">
+              <p class="check-card__name">Hidden or encoded script</p>
+              <p class="check-card__text">Looks through the readable text in the file for an encoded or hidden command.</p>
+            </li>
+          </ul>
+
+          <ul class="virus-guard__highlights">
+            <li class="virus-guard__highlight">
+              <svg class="virus-guard__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <path d="M3.5 7.5a2 2 0 0 1 2-2h4l2 2.5h7a2 2 0 0 1 2 2v7.5a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"></path>
+              </svg>
+              <p class="virus-guard__highlight-title">Folders and .zip archives</p>
+              <p class="virus-guard__highlight-text">Scan a whole folder, or look inside a .zip file.</p>
+            </li>
+            <li class="virus-guard__highlight">
+              <svg class="virus-guard__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <path d="M12.5 3.5H20v7.5L11.5 19.5a1.5 1.5 0 0 1-2.1 0L4 14.1a1.5 1.5 0 0 1 0-2.1z"></path>
+                <circle cx="16" cy="8" r="1.25"></circle>
+              </svg>
+              <p class="virus-guard__highlight-title">Names the threat type</p>
+              <p class="virus-guard__highlight-text">When something is flagged, the result says what kind of threat it looks like.</p>
+            </li>
+            <li class="virus-guard__highlight">
+              <svg class="virus-guard__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <path d="M6.5 3.5h8l4 4v13a1 1 0 0 1-1 1h-11a1 1 0 0 1-1-1v-16a1 1 0 0 1 1-1z"></path>
+                <path d="M14.5 3.5V8h4"></path>
+                <path d="M9 13h6"></path>
+                <path d="M9 16.5h4"></path>
+              </svg>
+              <p class="virus-guard__highlight-title">Shows its evidence</p>
+              <p class="virus-guard__highlight-text">Every flagged check says why it was flagged.</p>
+            </li>
+          </ul>
+
+          <p class="virus-guard__note muted">Deep check is an extra layer. It does not replace antivirus software.</p>
+        </div>
       </div>
     </section>
 
