@@ -1,9 +1,10 @@
-// GAMEBASE theme switch.
-// The choice (dark, light or system) is saved in localStorage.
-// "system" follows the operating system and updates live.
+// GAMEBASE scripts: theme switch and mobile menu.
 
 (function () {
   "use strict";
+
+  /* Theme switch. The choice (dark, light or system) is saved in localStorage.
+     "system" follows the operating system. */
 
   var KEY = "gamebase-theme";
   var OPTIONS = ["dark", "light", "system"];
@@ -79,5 +80,45 @@
     } else if (typeof media.addListener === "function") {
       media.addListener(onSystemChange);
     }
+  }
+
+  /* Mobile menu. The nav is a stacked list without JavaScript.
+     The "js" class on <html> turns on the collapse. */
+
+  var header = document.querySelector(".site-header");
+  var toggle = document.querySelector(".nav-toggle");
+  var nav = document.getElementById("site-nav");
+
+  if (header && toggle && nav) {
+    var setOpen = function (open) {
+      toggle.setAttribute("aria-expanded", String(open));
+      header.classList.toggle("is-open", open);
+    };
+
+    toggle.addEventListener("click", function () {
+      setOpen(toggle.getAttribute("aria-expanded") !== "true");
+    });
+
+    // Close after a link is chosen.
+    nav.addEventListener("click", function (event) {
+      if (event.target.closest("a")) {
+        setOpen(false);
+      }
+    });
+
+    // Close when Tab moves focus out of the panel.
+    nav.addEventListener("focusout", function (event) {
+      if (!nav.contains(event.relatedTarget)) {
+        setOpen(false);
+      }
+    });
+
+    // Close on Escape and return focus to the button.
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape" && toggle.getAttribute("aria-expanded") === "true") {
+        setOpen(false);
+        toggle.focus();
+      }
+    });
   }
 })();

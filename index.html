@@ -3,9 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="GAMEBASE, your entire gaming world. One place.">
   <script>
     // Apply the theme before first paint to avoid a flash of the wrong theme.
     (function () {
+      var root = document.documentElement;
+      root.classList.add("js");
       var KEY = "gamebase-theme";
       var choice = "system";
       try {
@@ -22,51 +26,128 @@
           theme = "dark";
         }
       }
-      var root = document.documentElement;
       root.setAttribute("data-theme", theme);
       root.setAttribute("data-theme-pref", choice);
     })();
   </script>
-  <title>GameBase</title>
+  <title>GAMEBASE</title>
   <link rel="stylesheet" href="assets/css/tokens.css">
   <link rel="stylesheet" href="assets/css/main.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
   <script src="assets/js/main.js" defer></script>
 </head>
 <body>
-  <!-- TEMP: token demo, remove in Task 003 -->
-  <main class="container demo">
-    <h1 class="demo__title">GAMEBASE</h1>
-    <p class="muted">Design token demo. This block is temporary.</p>
+  <a class="skip-link" href="#main">Skip to main content</a>
 
-    <div class="demo__row" style="margin-top: var(--space-6)">
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="wordmark" href="#top">GAMEBASE</a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        <span class="nav-toggle__label">Menu</span>
+        <svg class="nav-toggle__icon" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+          <path d="M3 6h14M3 10h14M3 14h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+        </svg>
+      </button>
+
+      <nav class="site-nav" id="site-nav" aria-label="Main">
+        <ul class="site-nav__list">
+          <li><a class="site-nav__link" href="#features">Features</a></li>
+          <li><a class="site-nav__link" href="#virus-guard">Virus Guard</a></li>
+          <li><a class="site-nav__link" href="#screenshots">Screenshots</a></li>
+          <li><a class="site-nav__link" href="#changelog">Changelog</a></li>
+          <li><a class="site-nav__link" href="#faq">FAQ</a></li>
+          <li><a class="btn-accent site-nav__cta" href="#download">Download</a></li>
+        </ul>
+      </nav>
+
       <div class="theme-switch" role="group" aria-label="Theme">
         <button type="button" class="theme-switch__btn" data-theme-option="dark">Dark</button>
         <button type="button" class="theme-switch__btn" data-theme-option="light">Light</button>
         <button type="button" class="theme-switch__btn" data-theme-option="system">System</button>
       </div>
     </div>
+  </header>
 
-    <div class="demo__card">
-      <h2>Card surface</h2>
-      <p class="muted">Surface, border, radius and shadow tokens.</p>
-      <p style="margin-top: var(--space-4)">
-        <a class="btn-accent" href="#">Accent button</a>
-      </p>
-    </div>
+  <main id="main">
+    <section class="section section--hero" id="top" aria-labelledby="hero-title">
+      <div class="container">
+        <h1 class="section__title section__title--hero" id="hero-title">GAMEBASE</h1>
+        <p class="muted">Content coming in Task 005</p>
+      </div>
+    </section>
 
-    <ul class="swatches">
-      <li class="swatch"><span class="swatch__color" style="background: var(--bg)"></span>bg</li>
-      <li class="swatch"><span class="swatch__color" style="background: var(--surface)"></span>surface</li>
-      <li class="swatch"><span class="swatch__color" style="background: var(--surface-2)"></span>surface-2</li>
-      <li class="swatch"><span class="swatch__color" style="background: var(--text)"></span>text</li>
-      <li class="swatch"><span class="swatch__color" style="background: var(--text-muted)"></span>text-muted</li>
-      <li class="swatch"><span class="swatch__color" style="background: var(--accent)"></span>accent</li>
-      <li class="swatch"><span class="swatch__color" style="background: var(--accent-2)"></span>accent-2</li>
-      <li class="swatch"><span class="swatch__color" style="background: var(--gradient-brand)"></span>gradient</li>
-      <li class="swatch"><span class="swatch__color" style="background: var(--success)"></span>success</li>
-      <li class="swatch"><span class="swatch__color" style="background: var(--warning)"></span>warning</li>
-      <li class="swatch"><span class="swatch__color" style="background: var(--danger)"></span>danger</li>
-    </ul>
+    <section class="section section--alt" id="features" aria-labelledby="features-title">
+      <div class="container">
+        <h2 class="section__title" id="features-title">Features</h2>
+        <p class="muted">Content coming in Task 006</p>
+      </div>
+    </section>
+
+    <section class="section" id="virus-guard" aria-labelledby="virus-guard-title">
+      <div class="container">
+        <h2 class="section__title" id="virus-guard-title">Virus Guard</h2>
+        <p class="muted">Content coming in Task 008</p>
+      </div>
+    </section>
+
+    <section class="section section--alt" id="screenshots" aria-labelledby="screenshots-title">
+      <div class="container">
+        <h2 class="section__title" id="screenshots-title">Screenshots</h2>
+        <p class="muted">Content coming in Task 009</p>
+      </div>
+    </section>
+
+    <section class="section" id="changelog" aria-labelledby="changelog-title">
+      <div class="container">
+        <h2 class="section__title" id="changelog-title">Changelog</h2>
+        <p class="muted">Content coming in Task 012</p>
+      </div>
+    </section>
+
+    <section class="section section--alt" id="faq" aria-labelledby="faq-title">
+      <div class="container">
+        <h2 class="section__title" id="faq-title">FAQ</h2>
+        <p class="muted">Content coming in Task 013</p>
+      </div>
+    </section>
+
+    <section class="section" id="download" aria-labelledby="download-title">
+      <div class="container">
+        <h2 class="section__title" id="download-title">Download</h2>
+        <p class="muted">Content coming in Task 010</p>
+      </div>
+    </section>
   </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <div class="site-footer__brand">
+        <a class="wordmark" href="#top">GAMEBASE</a>
+        <p class="muted site-footer__version">v1.0.0</p>
+      </div>
+
+      <nav class="site-footer__nav" aria-label="Footer">
+        <ul class="site-footer__list">
+          <li><a href="#features">Features</a></li>
+          <li><a href="#virus-guard">Virus Guard</a></li>
+          <li><a href="#screenshots">Screenshots</a></li>
+          <li><a href="#changelog">Changelog</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#download">Download</a></li>
+        </ul>
+      </nav>
+
+      <div class="site-footer__legal">
+        <!-- TODO: contact and legal links are placeholders. Add the real URLs in a later task. -->
+        <p class="site-footer__legal-links">
+          <a href="#">Contact</a>
+          <a href="#">Privacy</a>
+          <a href="#">Licence</a>
+        </p>
+        <p class="muted">© 2026 GAMEBASE</p>
+      </div>
+    </div>
+  </footer>
 </body>
 </html>
