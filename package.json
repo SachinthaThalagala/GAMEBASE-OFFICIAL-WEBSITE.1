@@ -1,0 +1,13 @@
+{
+  "name": "gamebase-website",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Official website for GameBase",
+  "scripts": {
+    "dev": "serve -l tcp://127.0.0.1:5173 .",
+    "serve": "serve -l tcp://127.0.0.1:5173 ."
+  },
+  "devDependencies": {
+    "serve": "^14.2.4"
+  }
+}
