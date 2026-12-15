@@ -102,12 +102,16 @@
         </div>
 
         <figure class="hero__media">
-          <!-- TODO: no raw screenshots yet. When "Screenshots raw" has dashboard-dark.png
-               (and dashboard-light.png), run `npm run images` and replace this placeholder
-               with <picture> (WebP 480/960/1600 + JPG fallback, real width and height,
-               loading="eager", fetchpriority="high"). -->
-          <div class="hero__frame hero__frame--placeholder">
-            <p class="muted">App screenshot coming soon</p>
+          <div class="hero__frame">
+            <picture>
+              <source type="image/webp"
+                srcset="assets/img/screenshots/dashboard-dark-480.webp 480w, assets/img/screenshots/dashboard-dark-960.webp 960w, assets/img/screenshots/dashboard-dark-1600.webp 1600w"
+                sizes="(min-width: 1024px) 52vw, (min-width: 768px) calc(100vw - 3rem), calc(100vw - 2rem)">
+              <img src="assets/img/screenshots/dashboard-dark-960.jpg"
+                width="1600" height="1042"
+                alt="GAMEBASE dashboard in dark theme: a sidebar with Overview, Planning, Insights and Companion groups, and Playing now, Recently played and Steam playtime cards."
+                loading="eager" fetchpriority="high" decoding="async">
+            </picture>
           </div>
         </figure>
       </div>

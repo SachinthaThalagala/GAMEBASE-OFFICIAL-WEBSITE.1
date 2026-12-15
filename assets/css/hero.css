@@ -140,23 +140,9 @@
 }
 
 .hero__frame img {
+  display: block;
   width: 100%;
   height: auto;
-}
-
-/* Placeholder frame: same box and style as the real screenshot. */
-.hero__frame--placeholder {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  aspect-ratio: 16 / 10;
-  padding: var(--space-5);
-  background-image: linear-gradient(160deg, var(--surface-2), var(--surface));
-  text-align: center;
-}
-
-.hero__frame--placeholder p {
-  font-size: var(--text-sm);
 }
 
 /* Tablet and up */
