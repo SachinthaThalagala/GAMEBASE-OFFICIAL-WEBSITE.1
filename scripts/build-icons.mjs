@@ -42,18 +42,118 @@ function buildIco(entries) {
   return Buffer.concat([header, ...dir, ...entries.map((e) => e.data)]);
 }
 
-async function png(size) {
-  return sharp(SOURCE)
+// The app icon file has no transparency: it is a dark rounded square with the G,
+// sitting on a white ring that touches all four file edges, so the corners show
+// white in every theme. Find the square, crop to it, then make the white that is
+// joined to the file edge transparent. The G inside the square is white too, but
+// the dark square closes it off, so the flood fill never reaches it and it stays
+// opaque. A light pixel on the rounded corner becomes partly transparent, so the
+// corner keeps a smooth edge with no white fringe.
+const KEY_FLOOR = 45;
+
+let masterPromise;
+
+function iconMaster() {
+  masterPromise ??= (async () => {
+    const { data, info } = await sharp(SOURCE).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+    const ch = info.channels;
+    const ink = (x, y) => {
+      const i = (y * info.width + x) * ch;
+      return data[i + 3] > 8 && 255 - Math.min(data[i], data[i + 1], data[i + 2]) > 24;
+    };
+
+    let left = info.width, top = info.height, right = -1, bottom = -1;
+    for (let y = 0; y < info.height; y++) {
+      for (let x = 0; x < info.width; x++) {
+        if (!ink(x, y)) continue;
+        if (x < left) left = x;
+        if (x > right) right = x;
+        if (y < top) top = y;
+        if (y > bottom) bottom = y;
+      }
+    }
+    if (right < 0) throw new Error("no icon ink found in " + SOURCE);
+
+    const w = right - left + 1;
+    const h = bottom - top + 1;
+    console.log(`icon crop: ${w}x${h} at ${left},${top} of ${info.width}x${info.height}`);
+
+    const crop = await sharp(SOURCE)
+      .ensureAlpha()
+      .extract({ left, top, width: w, height: h })
+      .raw()
+      .toBuffer({ resolveWithObject: true });
+    const px = crop.data;
+    const c = crop.info.channels;
+    const W = crop.info.width;
+    const H = crop.info.height;
+
+    // The dark colour of the square, read just inside its left edge.
+    const s = (Math.floor(H / 2) * W + Math.min(W - 1, 6)) * c;
+    const dark = [px[s], px[s + 1], px[s + 2]];
+    const darkMin = Math.min(...dark);
+    const span = 255 - darkMin || 1;
+
+    // Flood fill the light pixels that touch the file edge.
+    const seen = new Uint8Array(W * H);
+    const stack = [];
+    const light = (p) => Math.min(px[p], px[p + 1], px[p + 2]) >= KEY_FLOOR;
+    for (let x = 0; x < W; x++) {
+      stack.push(x, (H - 1) * W + x);
+    }
+    for (let y = 0; y < H; y++) {
+      stack.push(y * W, y * W + W - 1);
+    }
+    let keyed = 0;
+    while (stack.length) {
+      const idx = stack.pop();
+      if (idx < 0 || idx >= W * H || seen[idx]) continue;
+      const p = idx * c;
+      if (!light(p)) continue;
+      seen[idx] = 1;
+      keyed++;
+      const v = Math.min(px[p], px[p + 1], px[p + 2]);
+      const a = Math.max(0, Math.min(255, Math.round((255 * (255 - v)) / span)));
+      if (a < px[p + 3]) px[p + 3] = a;
+      // Blend the white out of the colour, so the smooth corner stays dark.
+      px[p] = dark[0];
+      px[p + 1] = dark[1];
+      px[p + 2] = dark[2];
+      const x = idx % W;
+      const y = (idx - x) / W;
+      if (x > 0) stack.push(idx - 1);
+      if (x < W - 1) stack.push(idx + 1);
+      if (y > 0) stack.push(idx - W);
+      if (y < H - 1) stack.push(idx + W);
+    }
+    console.log(`icon key: ${keyed} edge pixels cleared, dark rgb ${dark.join(",")}`);
+
+    return { data: px, w: W, h: H, c };
+  })();
+  return masterPromise;
+}
+
+async function resized(size) {
+  const m = await iconMaster();
+  const out = await sharp(m.data, { raw: { width: m.w, height: m.h, channels: m.c } })
     .resize(size, size, { fit: "cover" })
-    .png({ compressionLevel: 9 })
-    .toBuffer();
+    .ensureAlpha()
+    .raw()
+    .toBuffer({ resolveWithObject: true });
+  // The resize filter can leave an alpha of 1 to 3 at the very corners. Clear it,
+  // so the corners of the icon are fully see-through in every size.
+  const px = out.data;
+  const c = out.info.channels;
+  for (let i = 3; i < px.length; i += c) if (px[i] < 4) px[i] = 0;
+  return sharp(px, { raw: { width: size, height: size, channels: c } });
+}
+
+async function png(size) {
+  return (await resized(size)).png({ compressionLevel: 9 }).toBuffer();
 }
 
 async function webp(size) {
-  return sharp(SOURCE)
-    .resize(size, size, { fit: "cover" })
-    .webp({ quality: 82 })
-    .toBuffer();
+  return (await resized(size)).webp({ quality: 82 }).toBuffer();
 }
 
 // Open Graph card: 1200 x 630, the app mark on the brand colours.
