@@ -1,8 +1,8 @@
 {
-  "version": "1.0.0",
-  "file": "GAMEBASE_1.0.0_x64-setup.exe",
-  "bytes": 5501247,
-  "sha256": "EF15D8BC6C5D037A97EDE2B8D72469B850E98BEE9921E839C72D1A203AD1E464",
-  "downloadUrl": "https://github.com/SachinthaThalagala/GAMEBASE-OFFICIAL-WEBSITE.1/releases/download/v1.0.0/GAMEBASE_1.0.0_x64-setup.exe",
+  "version": "1.0.1",
+  "file": "GAMEBASE_1.0.1_x64-setup.exe",
+  "bytes": 5501457,
+  "sha256": "ACAF970B7C602FA40C5B8A50F51064E9FA54E87BE3C6BE7A2F1DB2036F763C3E",
+  "downloadUrl": "https://github.com/SachinthaThalagala/GAMEBASE-OFFICIAL-WEBSITE.1/releases/download/app-v1.0.1/GAMEBASE_1.0.1_x64-setup.exe",
   "updated": "2026-12-16"
 }
