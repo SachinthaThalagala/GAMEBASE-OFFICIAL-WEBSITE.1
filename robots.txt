@@ -1,5 +1,5 @@
-# PLACEHOLDER DOMAIN: https://example.gamebase.invalid. Not the real domain. Replace in Task 021.
+# Live address: GitHub Pages project site. Change here if a custom domain is added.
 User-agent: *
 Allow: /
 
-Sitemap: https://example.gamebase.invalid/sitemap.xml
+Sitemap: https://sachinthathalagala.github.io/GAMEBASE-OFFICIAL-WEBSITE.1/sitemap.xml
