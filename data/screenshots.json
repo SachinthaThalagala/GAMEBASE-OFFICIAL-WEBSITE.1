@@ -11,8 +11,8 @@
       "id": "dashboard-dark",
       "theme": "dark",
       "alt": "GAMEBASE dashboard in dark theme: a sidebar with Overview, Planning, Insights and Companion groups, and Playing now, Recently played and Steam playtime cards.",
-      "width": 1600,
-      "height": 1042,
+      "width": 1917,
+      "height": 1135,
       "webp": {
         "480": "dashboard-dark-480.webp",
         "960": "dashboard-dark-960.webp",
@@ -20,7 +20,7 @@
       },
       "fallback": "dashboard-dark-960.jpg",
       "source": "dashboard-dark.png",
-      "sourceBytes": 165998
+      "sourceBytes": 188318
     }
   ]
 }
