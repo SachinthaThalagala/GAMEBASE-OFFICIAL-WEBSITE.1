@@ -1,5 +1,15 @@
 [
   {
+    "version": "1.0.7",
+    "date": "2026-12-17",
+    "items": [
+      "Dashboard hero cover and Recent games banners are larger.",
+      "Library shows game banners with a character image layer.",
+      "Pages use glass panels, with coloured glow behind them.",
+      "The icon rail and top bar appear on every page, and the rail labels are fully visible."
+    ]
+  },
+  {
     "version": "1.0.6",
     "date": "2026-12-16",
     "items": [
