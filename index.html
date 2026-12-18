@@ -414,6 +414,21 @@
                 <p class="download__text">To check the file first, compare its SHA-256 with the one above. In PowerShell:</p>
                 <pre class="download__code"><code>Get-FileHash .\<span data-release="file">GAMEBASE_1.0.8_x64-setup.exe</span> -Algorithm SHA256</code></pre>
               </div>
+
+              <div class="download__card">
+                <h3 class="download__subtitle">Browser downloads (optional)</h3>
+                <p class="download__text">The browser extension lets GAMEBASE take over downloads started in Chrome. It is not yet on the Chrome Web Store, so you add it yourself:</p>
+                <ol class="download__steps">
+                  <li>Install GAMEBASE and open it once.</li>
+                  <li>In GAMEBASE, go to Downloads, open the Browser downloads card, and press Register next to Chrome. Confirm the dialog.</li>
+                  <li>Download browser-extension.zip from the GAMEBASE 1.0.8 release page and unzip it. Keep the folder somewhere permanent, such as Documents. If you delete it, the extension stops working.</li>
+                  <li>In Chrome, open chrome://extensions and turn on Developer mode (top right).</li>
+                  <li>Click Load unpacked and choose the unzipped browser-extension folder.</li>
+                  <li>Back in GAMEBASE, the Browser downloads card should say "Registered; extension seen at" with a time once Chrome has started the extension.</li>
+                </ol>
+                <p class="download__text">Chrome may show a warning about developer extensions when it starts. This is expected for an extension loaded this way.</p>
+                <p class="download__text"><a href="https://github.com/SachinthaThalagala/GAMEBASE-OFFICIAL-WEBSITE.1/releases/download/app-v1.0.8/browser-extension.zip">Download browser-extension.zip</a></p>
+              </div>
             </div>
           </div>
         </div>
