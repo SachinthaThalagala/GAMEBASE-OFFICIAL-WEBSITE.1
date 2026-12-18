@@ -1,5 +1,17 @@
 [
   {
+    "version": "1.0.8",
+    "date": "2026-12-19",
+    "items": [
+      "Downloads page lists Steam and Epic Games downloads in progress, read from each launcher's own files. Epic shows no percentage.",
+      "The Dashboard Downloads card shows the active store downloads, with the first item and a link to Downloads.",
+      "Browser downloads: GAMEBASE is offered the file first, and Chrome pauses the download while you answer. Cancel leaves the browser's copy in place.",
+      "If GAMEBASE did not answer in time, the Downloads page says the browser kept the download.",
+      "App downloads can be paused, resumed and retried. Where the server allows it, a resume continues from the saved bytes.",
+      "Downloads show their current speed and time left."
+    ]
+  },
+  {
     "version": "1.0.7",
     "date": "2026-12-17",
     "items": [
