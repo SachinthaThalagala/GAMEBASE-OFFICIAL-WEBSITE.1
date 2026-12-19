@@ -1,5 +1,14 @@
 [
   {
+    "version": "1.0.9",
+    "date": "2026-12-19",
+    "items": [
+      "The Register browser dialogs have a polished layout.",
+      "The Scan item in the left rail opens the Virus Guard page.",
+      "The duplicate Scan item has been removed from the left rail."
+    ]
+  },
+  {
     "version": "1.0.8",
     "date": "2026-12-19",
     "items": [
