@@ -243,8 +243,17 @@ a {
 }
 
 /* Task 038: the app text backing, copied from the app .glass-text-backing rule.
-   Body copy that sits on a glass panel gets this pill behind it. */
-.glass-text-backing,
+   The class stays as the app utility. Task 040: body copy on the glass panels
+   no longer uses it. */
+.glass-text-backing {
+  border-radius: 0.5rem;
+  background-color: hsl(var(--glass-text-backing));
+  padding: 0.375rem 0.625rem;
+}
+
+/* Task 040: body copy sits directly on the glass panel. The token stays in
+   tokens.css; only these selectors stopped using it. Padding that a section
+   file sets (for example .faq__answer or .release__items) is kept there. */
 .feature-card__text,
 .check-card__text,
 .virus-guard__highlight-text,
@@ -253,9 +262,9 @@ a {
 .download__text,
 .shot__caption,
 .download__details {
-  border-radius: 0.5rem;
-  background-color: hsl(var(--glass-text-backing));
-  padding: 0.375rem 0.625rem;
+  background-color: transparent;
+  border-radius: 0;
+  padding: 0;
 }
 
 /* Solid panel colour and no orbs when backdrop-filter is unsupported, the same
