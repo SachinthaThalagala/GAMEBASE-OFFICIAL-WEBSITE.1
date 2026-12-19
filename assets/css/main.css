@@ -15,21 +15,72 @@
   box-sizing: border-box;
 }
 
+/* Task 038: the page colour fields and the orb glow sit on the root element,
+   behind the content. Copied from the app index.css body rules. */
 html {
   -webkit-text-size-adjust: 100%;
+  background-color: hsl(var(--bg));
+  background-image:
+    radial-gradient(46rem 32rem at 8% -8%, hsl(var(--primary) / 0.26), transparent 68%),
+    radial-gradient(40rem 30rem at 96% 4%, hsl(var(--accent-2) / 0.2), transparent 70%),
+    radial-gradient(36rem 30rem at 68% 100%, hsl(var(--primary) / 0.14), transparent 72%),
+    radial-gradient(30rem 24rem at 16% 84%, hsl(var(--accent-2) / 0.1), transparent 72%),
+    linear-gradient(160deg, hsl(var(--bg)), hsl(var(--surface)) 60%, hsl(var(--bg)));
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+  background-size: cover;
+  transition: background-color var(--transition-base) var(--ease),
+    color var(--transition-base) var(--ease);
 }
 
 body {
+  position: relative;
   margin: 0;
   min-height: 100vh;
-  background-color: var(--bg);
+  background-color: transparent;
   color: var(--text);
   font-family: var(--font-sans);
   font-size: var(--text-base);
   line-height: var(--leading-normal);
   -webkit-font-smoothing: antialiased;
-  transition: background-color var(--transition-base) var(--ease),
-    color var(--transition-base) var(--ease);
+  transition: color var(--transition-base) var(--ease);
+}
+
+/* Four blurred orb glows, copied from the app .app-backdrop__orb rules.
+   Positions are percentages of the fixed layer, which is the viewport, so the
+   same offsets are written here in vw and vh with the app's orb sizes. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle at 50% 50%, var(--bg-1) 0 58%, transparent 80%),
+    radial-gradient(circle at 50% 50%, var(--bg-2) 0 58%, transparent 80%),
+    radial-gradient(circle at 50% 50%, var(--bg-3) 0 58%, transparent 80%),
+    radial-gradient(circle at 50% 50%, var(--bg-4) 0 58%, transparent 82%);
+  background-repeat: no-repeat;
+  background-size: 92vmax 92vmax, 84vmax 84vmax, 88vmax 88vmax, 76vmax 76vmax;
+  background-position:
+    -20vw -30vh,
+    calc(122vw - 84vmax) -24vh,
+    14vw calc(132vh - 88vmax),
+    calc(102vw - 76vmax) calc(126vh - 76vmax);
+  filter: blur(90px);
+  opacity: var(--bg-orb-opacity);
+}
+
+/* Frosted overlay, copied from the app .app-backdrop__frost rule. */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-color: hsl(var(--bg-frost) / var(--bg-frost-opacity));
+  backdrop-filter: blur(40px) saturate(140%);
+  -webkit-backdrop-filter: blur(40px) saturate(140%);
 }
 
 h1,
@@ -108,24 +159,28 @@ a {
 
 /* Shared components */
 
+/* Task 038: the primary button uses the app brand gradient (100deg, the app
+   --gradient-from to --gradient-to stops). */
 .btn-accent {
   display: inline-block;
   padding: var(--space-2) var(--space-4);
   border: 0;
   border-radius: var(--radius-md);
-  background: var(--gradient-brand);
+  background-color: transparent;
+  background-image: var(--gradient-brand);
   color: var(--accent-contrast);
   font-size: var(--text-sm);
   font-weight: var(--weight-semibold);
   text-decoration: none;
-  box-shadow: var(--shadow-sm);
+  box-shadow: inset 0 1px 0 0 hsl(var(--glass-highlight)),
+    0 24px 48px -28px hsl(var(--glass-shadow));
   transition: filter var(--motion-hover-duration) var(--ease),
     box-shadow var(--motion-hover-duration) var(--ease);
 }
 
 .btn-accent:hover {
   filter: brightness(1.08);
-  box-shadow: var(--shadow-md);
+  box-shadow: inset 0 1px 0 0 hsl(var(--glass-highlight)), var(--shadow-md);
 }
 
 .theme-switch {
@@ -133,9 +188,11 @@ a {
   flex-shrink: 0;
   gap: var(--space-1);
   padding: var(--space-1);
-  background-color: var(--surface-2);
-  border: 1px solid var(--border);
+  background-color: hsl(var(--glass-fill));
+  border: 1px solid hsl(var(--glass-edge));
   border-radius: var(--radius-full);
+  backdrop-filter: blur(36px) saturate(120%);
+  -webkit-backdrop-filter: blur(36px) saturate(120%);
 }
 
 .theme-switch__btn {
@@ -154,10 +211,76 @@ a {
 }
 
 .theme-switch__btn[aria-pressed="true"] {
-  background-color: var(--surface);
-  border-color: var(--border-strong);
+  background-color: hsl(var(--glass-highlight));
+  border-color: hsl(var(--glass-edge-bright));
   color: var(--text);
   box-shadow: var(--shadow-sm);
+}
+
+/* Task 038: liquid glass panels. The declarations are copied from the app
+   .glass-liquid rule (index.css): 36px blur with 120% saturation, a 1px edge
+   that is brighter on the top and left, and a soft top highlight. Each panel
+   keeps its own layout in its section file. */
+.glass-liquid,
+.feature-card,
+.check-card,
+.download__card,
+.release,
+.faq__item,
+.shot,
+.hero__frame,
+.lightbox__dialog,
+.skip-link,
+.nav-toggle {
+  background-color: hsl(var(--glass-fill));
+  border: 1px solid hsl(var(--glass-edge));
+  border-top-color: hsl(var(--glass-edge-bright));
+  border-left-color: hsl(var(--glass-edge-bright));
+  box-shadow: inset 0 1px 0 0 hsl(var(--glass-highlight)),
+    0 24px 48px -28px hsl(var(--glass-shadow));
+  backdrop-filter: blur(36px) saturate(120%);
+  -webkit-backdrop-filter: blur(36px) saturate(120%);
+}
+
+/* Task 038: the app text backing, copied from the app .glass-text-backing rule.
+   Body copy that sits on a glass panel gets this pill behind it. */
+.glass-text-backing,
+.feature-card__text,
+.check-card__text,
+.virus-guard__highlight-text,
+.release__items,
+.faq__answer,
+.download__text,
+.shot__caption,
+.download__details {
+  border-radius: 0.5rem;
+  background-color: hsl(var(--glass-text-backing));
+  padding: 0.375rem 0.625rem;
+}
+
+/* Solid panel colour and no orbs when backdrop-filter is unsupported, the same
+   fallback the app has. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass-liquid,
+  .feature-card,
+  .check-card,
+  .download__card,
+  .release,
+  .faq__item,
+  .shot,
+  .hero__frame,
+  .lightbox__dialog,
+  .skip-link,
+  .nav-toggle,
+  .site-header,
+  .theme-switch {
+    background-color: hsl(var(--glass-solid));
+  }
+
+  body::before,
+  body::after {
+    display: none;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -35,16 +35,13 @@
 
 .faq__item {
   min-width: 0;
-  border: 1px solid var(--border);
   border-radius: var(--radius-lg);
-  background-color: var(--surface-2);
-  box-shadow: var(--shadow-sm);
 }
 
 /* Open state: the border and the question colour change, so the chevron is not
    the only cue. */
 .faq__item[open] {
-  border-color: color-mix(in srgb, var(--accent) 55%, var(--border-strong));
+  border-color: hsl(var(--glass-edge-bright));
 }
 
 .faq__item[open] .faq__question {

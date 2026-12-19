@@ -27,10 +27,8 @@
   gap: var(--space-3);
   height: 100%;
   padding: var(--space-5);
-  border: 1px solid var(--border);
   border-radius: var(--radius-lg);
-  background-color: var(--surface-2);
-  box-shadow: var(--shadow-sm);
+  color: var(--text);
   transition: border-color var(--motion-hover-duration) var(--ease),
     box-shadow var(--motion-hover-duration) var(--ease);
 }
@@ -38,8 +36,8 @@
 /* Hover and keyboard focus reach the card without any movement. */
 .feature-card:hover,
 .feature-card:focus-within {
-  border-color: color-mix(in srgb, var(--accent) 60%, var(--border-strong));
-  box-shadow: var(--shadow-md);
+  border-color: hsl(var(--glass-edge-bright));
+  box-shadow: inset 0 1px 0 0 hsl(var(--glass-highlight)), var(--shadow-md);
 }
 
 .feature-card__icon {

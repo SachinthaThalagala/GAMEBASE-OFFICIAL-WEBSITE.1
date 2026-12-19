@@ -36,10 +36,7 @@
 .release {
   min-width: 0;
   padding: var(--space-5);
-  border: 1px solid var(--border);
   border-radius: var(--radius-lg);
-  background-color: var(--surface-2);
-  box-shadow: var(--shadow-sm);
 }
 
 /* Version and date sit side by side when there is room, and wrap on a phone. */
@@ -50,7 +47,7 @@
   gap: var(--space-2) var(--space-3);
   margin-bottom: var(--space-4);
   padding-bottom: var(--space-3);
-  border-bottom: 1px solid var(--border);
+  border-bottom: 1px solid hsl(var(--glass-edge));
 }
 
 .release__version {

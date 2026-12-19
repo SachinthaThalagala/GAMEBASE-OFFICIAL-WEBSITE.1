@@ -41,10 +41,7 @@
 .download__card {
   min-width: 0;
   padding: var(--space-5);
-  border: 1px solid var(--border);
   border-radius: var(--radius-lg);
-  background-color: var(--surface-2);
-  box-shadow: var(--shadow-sm);
 }
 
 .download__cta {
@@ -55,8 +52,9 @@
 
 /* No download URL yet: a dimmed, non-interactive element, not a link. */
 .btn--disabled {
-  background: var(--surface);
-  border: 1px solid var(--border-strong);
+  background-color: hsl(var(--glass-solid));
+  background-image: none;
+  border: 1px solid hsl(var(--glass-edge));
   color: var(--text-muted);
   box-shadow: none;
   cursor: default;
@@ -148,9 +146,9 @@
   margin: 0;
   padding: var(--space-3);
   overflow-x: auto;
-  border: 1px solid var(--border-strong);
+  border: 1px solid hsl(var(--glass-edge));
   border-radius: var(--radius-md);
-  background-color: var(--surface);
+  background-color: hsl(var(--glass-solid));
   color: var(--text);
   font-family: var(--font-mono);
   font-size: var(--text-xs);

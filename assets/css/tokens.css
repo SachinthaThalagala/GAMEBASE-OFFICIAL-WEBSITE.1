@@ -1,32 +1,69 @@
 /* GAMEBASE design tokens.
    Dark is the default. Light is applied with [data-theme="light"] on <html>.
-   The inline script in index.html resolves "system" to "dark" or "light". */
+   The inline script in index.html resolves "system" to "dark" or "light".
+
+   Task 038: colours and the liquid glass tokens are copied from the app style
+   files C:\GAMEBASE.0\Main\src\styles\theme.css and index.css. The glass and
+   backdrop tokens (--glass-*, --bg-1..4, --bg-frost*) keep the app names and
+   the exact app values, written as HSL channels. */
 
 :root {
   color-scheme: dark;
 
-  /* Brand */
-  --accent: #7c5cff;
-  --accent-2: #3b6cff;
-  --accent-contrast: #ffffff;
-  --accent-text: #9d8bff;
-  --gradient-brand: linear-gradient(135deg, var(--accent), var(--accent-2));
+  /* Surfaces and text (app dark palette: --background, --surface, --card,
+     --muted, --border, --foreground, --muted-foreground) */
+  --bg: hsl(240 19% 5%);
+  --bg-soft: hsl(240 15% 8%);
+  --surface: hsl(240 16% 9%);
+  --surface-2: hsl(240 15% 12%);
+  --border: hsl(240 10% 18%);
+  --text: hsl(240 14% 96%);
+  --text-muted: hsl(240 10% 74%);
+  --overlay: hsl(var(--bg-frost) / 0.72);
 
-  /* Surfaces and text (dark) */
-  --bg: #0d0d14;
-  --bg-soft: #101018;
-  --surface: #14141f;
-  --surface-2: #1b1b2a;
-  --border: rgba(255, 255, 255, 0.08);
-  --border-strong: rgba(255, 255, 255, 0.18);
-  --text: #f2f2f7;
-  --text-muted: #a1a1b5;
-  --overlay: rgba(5, 5, 10, 0.72);
+  /* Brand (app dark: --primary, --accent, --primary-text, --primary-foreground,
+     --gradient-from, --gradient-to) */
+  --accent: hsl(var(--primary));
+  --accent-2: hsl(217 91% 60%);
+  --accent-contrast: hsl(250 40% 98%);
+  --accent-text: hsl(258 92% 76%);
+  /* Task 039: app dark --primary-text, copied from theme.css line 45. */
+  --primary-text: 258 92% 76%;
+  --gradient-brand: linear-gradient(100deg, hsl(var(--gradient-from)), hsl(var(--gradient-to)));
+  --primary: 258 90% 66%;
+  --gradient-from: 262 83% 58%;
+  --gradient-to: 224 76% 48%;
 
-  /* Status colors */
-  --success: #35d07f;
-  --warning: #ffb020;
-  --danger: #ff5c6c;
+  /* Status colors (app dark: --success, --warning, --destructive) */
+  --success: hsl(142 65% 45%);
+  --warning: hsl(38 92% 52%);
+  --danger: hsl(0 72% 51%);
+
+  /* Liquid glass panels, copied from the app theme.css. */
+  --glass-fill: 0 0% 80% / 0.14;
+  --glass-edge: 0 0% 100% / 0.35;
+  --glass-edge-bright: 0 0% 100% / 0.5;
+  --glass-highlight: 0 0% 100% / 0.2;
+  --glass-text-backing: 216 18% 8% / 0.55;
+  --glass-solid: 216 18% 10%;
+  --glass-shadow: 240 30% 2% / 0.55;
+  --glass-grain: 0 0% 100%;
+  --glass-frost-opacity: 0;
+
+  /* Backdrop orbs, copied from the app theme.css: four orbs derived from the
+     accent token with the same hue shifts and lightness values. */
+  --bg-1: hsl(from hsl(var(--primary)) h calc(s * 0.85) 22%);
+  --bg-2: hsl(from hsl(var(--primary)) calc(h + 22) calc(s * 0.8) 26%);
+  --bg-3: hsl(from hsl(var(--primary)) calc(h - 18) calc(s * 0.85) 20%);
+  --bg-4: hsl(from hsl(var(--primary)) calc(h + 40) calc(s * 0.75) 24%);
+  --bg-orb-opacity: 0.2;
+  --bg-frost: 225 20% 8%;
+  --bg-frost-opacity: 0.2;
+  --bg-grain: 0 0% 100%;
+  --bg-grain-opacity: 0;
+
+  /* A strong border is the app glass edge. */
+  --border-strong: hsl(var(--glass-edge));
 
   /* Typography */
   --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
@@ -85,29 +122,88 @@
   --ease: cubic-bezier(0.2, 0.7, 0.3, 1);
 }
 
+/*
+ * Light theme, copied from the app theme.css (.light). The app applies it with
+ * the `light` class; the website keeps its own switch on [data-theme="light"].
+ */
 [data-theme="light"] {
   color-scheme: light;
 
-  --accent: #6a45f5;
-  --accent-2: #2a55e8;
-  --accent-contrast: #ffffff;
-  --accent-text: #6a45f5;
+  --bg: hsl(240 24% 97%);
+  --bg-soft: hsl(0 0% 100%);
+  --surface: hsl(0 0% 100%);
+  --surface-2: hsl(240 20% 94%);
+  --border: hsl(240 15% 88%);
+  --text: hsl(240 22% 9%);
+  --text-muted: hsl(240 12% 37%);
+  --overlay: hsl(240 24% 30% / 0.45);
 
-  --bg: #f6f6fb;
-  --bg-soft: #ffffff;
-  --surface: #ffffff;
-  --surface-2: #eceef8;
-  --border: rgba(16, 16, 32, 0.12);
-  --border-strong: rgba(16, 16, 32, 0.22);
-  --text: #16162a;
-  --text-muted: #4f4f68;
-  --overlay: rgba(20, 20, 36, 0.45);
+  --primary: 262 83% 58%;
+  --gradient-from: 262 83% 58%;
+  --gradient-to: 224 76% 48%;
+  --accent: hsl(var(--primary));
+  --accent-2: hsl(224 76% 48%);
+  --accent-contrast: hsl(0 0% 100%);
+  --accent-text: hsl(262 83% 45%);
+  --primary-text: 262 83% 45%;
+  --gradient-brand: linear-gradient(100deg, hsl(var(--gradient-from)), hsl(var(--gradient-to)));
 
-  --success: #17804a;
-  --warning: #945c00;
-  --danger: #c01b32;
+  --success: hsl(142 72% 29%);
+  --warning: hsl(32 95% 34%);
+  --danger: hsl(0 72% 45%);
+
+  /* Light glass, copied from the app theme.css (.light). */
+  --glass-fill: 0 0% 100% / 0.4;
+  --glass-edge: 0 0% 100% / 0.6;
+  --glass-edge-bright: 0 0% 100% / 0.75;
+  --glass-highlight: 0 0% 100% / 0.2;
+  --glass-text-backing: 0 0% 100% / 0.55;
+  --glass-solid: 0 0% 100%;
+  --glass-shadow: 240 24% 30% / 0.18;
+  --glass-frost-opacity: 0;
+
+  /* Light backdrop orbs, copied from the app theme.css (.light). */
+  --bg-1: hsl(from hsl(var(--primary)) h calc(s * 0.75) 80%);
+  --bg-2: hsl(from hsl(var(--primary)) calc(h + 22) calc(s * 0.7) 84%);
+  --bg-3: hsl(from hsl(var(--primary)) calc(h - 18) calc(s * 0.8) 82%);
+  --bg-4: hsl(from hsl(var(--primary)) calc(h + 40) calc(s * 0.65) 78%);
+  --bg-orb-opacity: 0.7;
+  --bg-frost: 240 24% 97%;
+  --bg-frost-opacity: 0.2;
+  --bg-grain: 240 20% 20%;
+  --bg-grain-opacity: 0;
+
+  --border-strong: hsl(var(--glass-edge));
 
   --shadow-sm: 0 1px 2px rgba(20, 20, 40, 0.08);
   --shadow-md: 0 8px 24px rgba(20, 20, 40, 0.1);
   --shadow-lg: 0 24px 60px rgba(20, 20, 40, 0.14);
+}
+
+/*
+ * System light fallback, copied from the app theme.css: it matches only when no
+ * theme is set on <html>, so an explicit Dark choice is never overridden.
+ */
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme]) {
+    --glass-fill: 0 0% 100% / 0.4;
+    --glass-edge: 0 0% 100% / 0.6;
+    --glass-edge-bright: 0 0% 100% / 0.75;
+    --glass-highlight: 0 0% 100% / 0.2;
+    --glass-text-backing: 0 0% 100% / 0.55;
+    --glass-solid: 0 0% 100%;
+    --glass-shadow: 240 24% 30% / 0.18;
+    --glass-frost-opacity: 0;
+  }
+}
+
+/*
+ * Task 038 fallback: when the visitor asks for less transparency, the panels
+ * use the app's solid panel colour instead of the frost.
+ */
+@media (prefers-reduced-transparency: reduce) {
+  :root {
+    --glass-fill: var(--glass-solid);
+    --bg-orb-opacity: 0;
+  }
 }

@@ -16,8 +16,6 @@ body {
   left: var(--space-2);
   z-index: 100;
   padding: var(--space-2) var(--space-4);
-  background-color: var(--surface-2);
-  border: 1px solid var(--border-strong);
   border-radius: var(--radius-md);
   color: var(--text);
   font-size: var(--text-sm);
@@ -36,8 +34,11 @@ body {
   position: sticky;
   top: 0;
   z-index: 50;
-  background-color: var(--surface);
-  border-bottom: 1px solid var(--border);
+  background-color: hsl(var(--glass-fill));
+  border-bottom: 1px solid hsl(var(--glass-edge));
+  box-shadow: inset 0 1px 0 0 hsl(var(--glass-highlight));
+  backdrop-filter: blur(36px) saturate(120%);
+  -webkit-backdrop-filter: blur(36px) saturate(120%);
 }
 
 .site-header__inner {
@@ -87,8 +88,6 @@ body {
   gap: var(--space-1);
   margin-left: auto;
   padding: var(--space-2) var(--space-3);
-  background-color: var(--surface-2);
-  border: 1px solid var(--border);
   border-radius: var(--radius-md);
   color: var(--text);
   font-size: var(--text-sm);
@@ -139,7 +138,7 @@ body {
 }
 
 .site-nav__link:hover {
-  background-color: var(--surface-2);
+  background-color: hsl(var(--glass-highlight));
   color: var(--text);
 }
 
@@ -180,15 +179,15 @@ body {
   }
 }
 
-/* Sections */
+/* Sections: no fill, so the page backdrop and the orb glow show through. */
 .section {
   padding-block: var(--space-9);
   scroll-margin-top: 5.5rem;
-  background-color: var(--bg);
+  background-color: transparent;
 }
 
 .section--alt {
-  background-color: var(--surface);
+  background-color: transparent;
 }
 
 .section--hero {
@@ -200,9 +199,16 @@ body {
   margin-bottom: var(--space-2);
 }
 
+/* Task 039: the hero H1 is solid text in the dark theme, using the app
+   --primary-text colour (6.89:1 on the hero background). The light theme keeps
+   the gradient fill. */
 .section__title--hero {
   font-size: var(--text-4xl);
   letter-spacing: -0.02em;
+  color: hsl(var(--primary-text));
+}
+
+[data-theme="light"] .section__title--hero {
   background: var(--gradient-brand);
   -webkit-background-clip: text;
   background-clip: text;
@@ -212,8 +218,10 @@ body {
 /* Footer */
 .site-footer {
   padding-block: var(--space-7);
-  background-color: var(--surface);
-  border-top: 1px solid var(--border);
+  background-color: hsl(var(--glass-fill));
+  border-top: 1px solid hsl(var(--glass-edge));
+  backdrop-filter: blur(36px) saturate(120%);
+  -webkit-backdrop-filter: blur(36px) saturate(120%);
 }
 
 .site-footer__inner {

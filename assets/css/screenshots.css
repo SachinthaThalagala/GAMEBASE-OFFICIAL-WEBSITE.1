@@ -45,13 +45,10 @@
   width: 100%;
   height: 100%;
   padding: var(--space-2) var(--space-2) var(--space-3);
-  border: 1px solid var(--border);
   border-radius: var(--radius-lg);
-  background-color: var(--surface-2);
   color: var(--text);
   font-family: inherit;
   text-align: left;
-  box-shadow: var(--shadow-sm);
   transition: border-color var(--transition-base) var(--ease),
     box-shadow var(--transition-base) var(--ease);
 }
@@ -59,16 +56,16 @@
 /* Hover and keyboard focus reach the card without any movement. */
 .shot:hover,
 .shot:focus-visible {
-  border-color: color-mix(in srgb, var(--accent) 60%, var(--border-strong));
-  box-shadow: var(--shadow-md);
+  border-color: hsl(var(--glass-edge-bright));
+  box-shadow: inset 0 1px 0 0 hsl(var(--glass-highlight)), var(--shadow-md);
 }
 
 .shot__frame {
   display: block;
   overflow: hidden;
-  border: 1px solid var(--border);
+  border: 1px solid hsl(var(--glass-edge));
   border-radius: var(--radius-md);
-  background-color: var(--bg);
+  background-color: hsl(var(--bg));
 }
 
 .shot__img {
@@ -119,10 +116,7 @@ html.lightbox-open {
   max-height: 100%;
   padding: var(--space-4);
   overflow-y: auto;
-  border: 1px solid var(--border-strong);
   border-radius: var(--radius-lg);
-  background-color: var(--surface);
-  box-shadow: var(--shadow-lg);
 }
 
 .lightbox__figure {
@@ -161,9 +155,9 @@ html.lightbox-open {
 .lightbox__nav,
 .lightbox__close {
   padding: var(--space-2) var(--space-3);
-  border: 1px solid var(--border-strong);
+  border: 1px solid hsl(var(--glass-edge));
   border-radius: var(--radius-md);
-  background-color: var(--surface-2);
+  background-color: hsl(var(--glass-fill));
   color: var(--text);
   font-size: var(--text-sm);
   font-weight: var(--weight-medium);
@@ -171,8 +165,8 @@ html.lightbox-open {
 
 .lightbox__nav:hover,
 .lightbox__close:hover {
-  background-color: var(--surface);
-  border-color: color-mix(in srgb, var(--accent) 60%, var(--border-strong));
+  background-color: hsl(var(--glass-highlight));
+  border-color: hsl(var(--glass-edge-bright));
 }
 
 .lightbox__nav[hidden] {
