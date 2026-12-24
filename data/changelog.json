@@ -1,5 +1,12 @@
 [
   {
+    "version": "1.0.12",
+    "date": "2026-12-25",
+    "items": [
+      "The overlay text colour is easier to read."
+    ]
+  },
+  {
     "version": "1.0.11",
     "date": "2026-12-24",
     "items": [
