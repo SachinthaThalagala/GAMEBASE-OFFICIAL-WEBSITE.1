@@ -1,5 +1,21 @@
 [
   {
+    "version": "1.0.11",
+    "date": "2026-12-24",
+    "items": [
+      "The overlay can show the GPU fan speed from the built-in ASUS driver.",
+      "The overlay size and appearance can be customised, and it sizes itself to the rows you tick.",
+      "The overlay card has moved from Settings to the Performance page.",
+      "The overlay can show CPU power and CPU temperature from built-in sources.",
+      "The app keeps running in the system tray.",
+      "The app asks for administrator rights when it starts.",
+      "The app shell has one scroll bar and no longer scrolls out of view.",
+      "Errors show a message and are recorded in an error log.",
+      "Background browser downloads are filtered, and the window no longer comes forward for download offers.",
+      "A missing browser host registration is repaired at startup."
+    ]
+  },
+  {
     "version": "1.0.10",
     "date": "2026-12-20",
     "items": [
