@@ -12,7 +12,7 @@
       "theme": "dark",
       "alt": "GAMEBASE dashboard in dark theme, with a Welcome card, a Library count of 0, the Scan card, the Assistant (Beta) card and the Downloads card.",
       "width": 1917,
-      "height": 1135,
+      "height": 1136,
       "webp": {
         "480": "dashboard-dark-480.webp",
         "960": "dashboard-dark-960.webp",
@@ -20,7 +20,7 @@
       },
       "fallback": "dashboard-dark-960.jpg",
       "source": "dashboard-dark.png",
-      "sourceBytes": 804830
+      "sourceBytes": 809098
     }
   ]
 }
