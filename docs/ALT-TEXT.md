@@ -7,7 +7,7 @@ Keep it under about 125 characters.
 
 | Image id | Alt text |
 |---|---|
-| dashboard-dark | GAMEBASE dashboard in dark theme: a sidebar with Overview, Planning, Insights and Companion groups, and Playing now, Recently played and Steam playtime cards. |
+| dashboard-dark | GAMEBASE dashboard in dark theme, with a Welcome card, a Library count of 0, the Scan card, the Assistant (Beta) card and the Downloads card. |
 | dashboard-light | |
 | library-dark | |
 | downloads-dark | |
