@@ -1,5 +1,12 @@
 [
   {
+    "version": "1.0.13",
+    "date": "2026-12-26",
+    "items": [
+      "The app can show a wallpaper background, chosen in Settings > Appearance. It is off by default."
+    ]
+  },
+  {
     "version": "1.0.12",
     "date": "2026-12-25",
     "items": [
